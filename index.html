@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
     <header class="topbar">
         <div class="brand">
@@ -19,10 +21,96 @@
         </div>
     </header>
     <main class="dashboard">
-        
+        <section class="summary" aria-label="Summary">
+            <article class="card">
+                <p class="label">Balance</p>
+                <p class="value" id="balance">$0</p>
+            </article>
+            <article class="card">
+                <p class="label">Income</p>
+                <p class="value-income" id="income">$0</p>
+            </article>
+            <article class="card">
+                <p class="label">Expense</p>
+                <p class="value-expense" id="expense">$0</p>
+            </article>
+        </section>
+        <section class="card" aria-labelledby="category-title">
+            <h2 class="category-title">Categories</h2>
+            <ul class="bars" id="category-list"></ul>
+        </section>
+        <section class="card-transaction" aria-labelledby="transaction-title">
+            <div class="transaction-head">
+                <h2 id="transaction-title">Recent Transaction</h2>
+                <div class="filters">
+                    <div class="tabs" role="group" aria-label="Filter by type">
+                        <button type="button" class="tab" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="tab" data-filter="income" aria-pressed="false">Income</button>
+                        <button type="button" class="tab" data-filter="expense" aria-pressed="false">Expenses</button>
+                    </div>
+                    <label for="category-filter" class="sr-onnly">Filter by category</label>
+                    <select id="category-filter">
+                        <option value="all">All</option>
+                        <option>Food</option>
+                        <option>Travel</option>
+                        <option>Study</option>
+                        <option>Fun</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Title</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col"><span class="sr-only">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody id="transaction-body"></tbody>
+            </table>
+            <p id="empty-state" hidden>No transactions yet. Add your first one.</p>
+        </section>
     </main>
+    <dialog id="transaction-modal" aria-labelledby="modal-title">
+        <form id="transaction-form">
+            <h2 id="modal-title">Add transaction</h2>
+
+            <fieldset>
+                <legend>Type</legend>
+                <label><input type="radio" name="type" value="expense" checked> Expense</label>
+                <label><input type="radio" name="type" value="income"> Income</label>
+            </fieldset>
+
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" required>
+
+            <label for="amount">Amount (₹)</label>
+            <input id="amount" name="amount" type="number" min="1" step="0.01" required>
+
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Study</option>
+                <option>Fun</option>
+                <option>Other</option>
+            </select>
+
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required>
+
+            <div class="modal-actions">
+                <button type="button" id="close-modal">Cancel</button>
+                <button type="submit" class="btn-primary">Save</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 <footer>
-    <p></p>
+    <p>Built by Dan 2026</p>
 </footer>
 </html>

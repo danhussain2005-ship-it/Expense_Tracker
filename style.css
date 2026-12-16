@@ -145,10 +145,16 @@ h2 {
 }
 
 .mark {
+  .mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
   width: 28px;
   height: 28px;
   background: var(--accent);
+  color: var(--accent-contrast);
   border-radius: 8px;
+}
 }
 
 .action {
@@ -572,6 +578,5 @@ input[type="radio"] {
 }
 
 .sign{
-  padding: 0 20px;
-  height: 20px;
+  text-align: center; font-size: 0.75rem; color: var(--muted);
 }

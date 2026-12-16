@@ -50,4 +50,4 @@ function formatMoney(value) {
   return rupee.format(value);
 }
 
-let
+let transactions = localStorage();
